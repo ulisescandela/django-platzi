@@ -1,13 +1,9 @@
 from django.shortcuts import render
+from my_first_app.models import Car
 
 # Create your views here.
 def my_view(request):
-  carlist = [
-    {"title": "Nissan"},
-    {"title": "BMW"},
-    {"title": "Mazda"},
-  ]
-  context = {
-    "car_list": carlist
-  }
+  car_list = Car.objects.all()
+
+  context = {"car_list": car_list}
   return render(request, "my_first_app/carlist.html", context)
